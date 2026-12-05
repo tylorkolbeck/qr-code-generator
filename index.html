@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local QR Generator</title>
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body class="plugin-page">
+  <div class="app">
+    <main class="preview-pane">
+      <div class="canvas-card">
+        <div id="qr-container"></div>
+      </div>
+      <div class="actions">
+        <button id="dl-png">Download PNG</button>
+        <button id="dl-svg" class="secondary">Download SVG</button>
+      </div>
+    </main>
+
+    <aside class="controls">
+      <header class="panel-header">
+        <h1>QR Generator</h1>
+        <p class="subtitle">Create styled QR codes with logos, gradients &amp; PNG/SVG export</p>
+      </header>
+
+      <section class="group">
+        <label for="qr-data">Text or URL</label>
+        <textarea id="qr-data" rows="3" placeholder="https://example.com">https://example.com</textarea>
+      </section>
+
+      <section class="group">
+        <h2>Dimensions & Error Correction</h2>
+        <div class="row">
+          <label>Size (px) <input type="number" id="qr-size" value="320" min="128" max="2048" step="16" /></label>
+          <label>Margin <input type="number" id="qr-margin" value="10" min="0" max="100" /></label>
+        </div>
+        <label>
+          Error Correction
+          <select id="qr-ec">
+            <option value="L">Low (7%)</option>
+            <option value="M" selected>Medium (15%)</option>
+            <option value="Q">Quartile (25%)</option>
+            <option value="H">High (30% - best for logos)</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="group">
+        <h2>Dots Style & Color</h2>
+        <label>
+          Pattern
+          <select id="dots-type">
+            <option value="square">Square</option>
+            <option value="rounded" selected>Rounded</option>
+            <option value="dots">Dots</option>
+            <option value="classy">Classy</option>
+            <option value="classy-rounded">Classy Rounded</option>
+            <option value="extra-rounded">Extra Rounded</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="dots-use-gradient" /> Use Gradient
+        </label>
+
+        <div id="dots-solid-wrap" class="row">
+          <label>Color <input type="color" id="dots-color" value="#111827" /></label>
+        </div>
+
+        <div id="dots-gradient-wrap" class="hidden">
+          <div class="row">
+            <label>Color 1 <input type="color" id="dots-grad-1" value="#2563eb" /></label>
+            <label>Color 2 <input type="color" id="dots-grad-2" value="#9333ea" /></label>
+          </div>
+          <div class="row">
+            <label>
+              Type
+              <select id="dots-grad-type">
+                <option value="linear">Linear</option>
+                <option value="radial">Radial</option>
+              </select>
+            </label>
+            <label>Angle (°) <input type="number" id="dots-grad-rot" value="45" min="0" max="360" /></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Corners</h2>
+        <div class="row">
+          <label>
+            Outer Shape
+            <select id="corner-sq-type">
+              <option value="square">Square</option>
+              <option value="extra-rounded" selected>Rounded</option>
+              <option value="dot">Dot</option>
+            </select>
+          </label>
+          <label>Outer Color <input type="color" id="corner-sq-color" value="#111827" /></label>
+        </div>
+        <div class="row">
+          <label>
+            Inner Shape
+            <select id="corner-dot-type">
+              <option value="square">Square</option>
+              <option value="dot" selected>Dot</option>
+            </select>
+          </label>
+          <label>Inner Color <input type="color" id="corner-dot-color" value="#111827" /></label>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Background</h2>
+        <label class="checkbox">
+          <input type="checkbox" id="bg-transparent" /> Transparent Background
+        </label>
+        <div id="bg-color-wrap" class="row">
+          <label>Color <input type="color" id="bg-color" value="#ffffff" /></label>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Center Logo (Optional)</h2>
+        <input type="file" id="logo-file" accept="image/*" />
+        <div class="row">
+          <label>Logo Size <input type="range" id="logo-size" min="0.1" max="0.5" step="0.05" value="0.3" /></label>
+          <button type="button" id="clear-logo" class="secondary">Clear</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

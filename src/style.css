@@ -1,0 +1,47 @@
+:root {
+  --plugin-toolbar-width: 360px;
+}
+
+.preview-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  height: 100vh;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 45%, #161d29 0%, var(--bg, #0d1016) 75%);
+}
+
+.canvas-card {
+  background: repeating-conic-gradient(var(--surface, #161b22) 0% 25%, var(--bg, #0d1016) 0% 50%) 50% / 20px 20px;
+  padding: 1.5rem;
+  border-radius: var(--radius, 10px);
+  border: 1px solid var(--border, #2a313d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+#qr-container svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .preview-pane {
+    height: auto;
+    min-height: 46vh;
+    padding: 1.25rem;
+  }
+}
