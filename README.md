@@ -22,16 +22,11 @@ The build produces `dist/index.html` with the app's JavaScript and CSS bundled i
 
 ## Publishing versions
 
-Pushes to `main` build and publish an image tagged `sha-<commit-sha>`. To publish a readable version, create and push a Git tag such as `v1.0.0` on the intended commit:
+Every push to `main` reserves a Git tag named `v1.0.<workflow-run-number>` and publishes the image under that version and `sha-<commit-sha>`. Find the version in the successful GitHub Actions run summary. Publishing does not deploy the image: update the image tag in `homelab-k8s` and commit that change separately.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+The workflow needs permission to create Git tags. It reserves the Git tag before building, so a failed run can leave a tag without a corresponding image. Only deploy versions from successful runs. Re-running the same workflow run will fail if its tag was already reserved; instead, start a new run from `main` using **Actions > Build and publish > Run workflow** to get a new version. Run numbers can have gaps and are independent of `package.json`.
 
-Wait for the GitHub Actions build to succeed before using `v1.0.0` as the Docker Hub image tag. The tagged commit must contain the publishing workflow with tag support; normally, tag a commit already merged to `main`. Publishing does not deploy the image: update the image tag in `homelab-k8s` and commit that change separately.
-
-Use a new Git tag for each version rather than moving an existing tag. The Git tag controls the Docker image version independently of the version in `package.json`.
+Manually pushing a `v*` Git tag still publishes that tag as an image version. Avoid reusing version tags: Docker Hub tags can otherwise be overwritten.
 
 ## Deployment plan
 
