@@ -20,6 +20,19 @@ npm run build
 
 The build produces `dist/index.html` with the app's JavaScript and CSS bundled into it. Serve `dist/` with any static HTTP server; no application backend, database, or persistent volume is required.
 
+## Publishing versions
+
+Pushes to `main` build and publish an image tagged `sha-<commit-sha>`. To publish a readable version, create and push a Git tag such as `v1.0.0` on the intended commit:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Wait for the GitHub Actions build to succeed before using `v1.0.0` as the Docker Hub image tag. The tagged commit must contain the publishing workflow with tag support; normally, tag a commit already merged to `main`. Publishing does not deploy the image: update the image tag in `homelab-k8s` and commit that change separately.
+
+Use a new Git tag for each version rather than moving an existing tag. The Git tag controls the Docker image version independently of the version in `package.json`.
+
 ## Deployment plan
 
 1. Build the app in a container build stage and serve `dist/` from a non-root static web server.

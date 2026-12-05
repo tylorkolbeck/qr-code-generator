@@ -3,6 +3,7 @@ name: Build and publish
 on:
   push:
     branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -26,4 +27,4 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/qr-code-generator:sha-${{ github.sha }}
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/qr-code-generator:${{ github.ref_type == 'tag' && github.ref_name || format('sha-{0}', github.sha) }}
